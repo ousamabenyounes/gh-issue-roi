@@ -96,63 +96,68 @@ cp .claude/commands/issue-backlog.md ~/.claude/commands/
 
 ## Example output
 
-```
-## Quick Wins  (XS-S difficulty × CRITICAL-HIGH impact)
+### ⚡ Quick Wins  (XS–S · < 4h · CRITICAL or HIGH impact)
+> Maximum value per hour of work — do these first.
 
-| # | Title | Diff | Impact | Rationale |
-|---|-------|------|--------|-----------|
-| 618 | git status: file list caps too aggressive | XS | 🔴 CRITICAL | Hardcoded .take(5) hides files the LLM needs for commit decisions |
-| 601 | cargo test: warning lines leak into filtered output | S | 🟠 HIGH | Warnings inflate token count by ~30% on large workspaces |
-| 589 | gh pr view: ASCII table not stripped | S | 🟠 HIGH | Raw ASCII box adds ~200 tokens per PR view |
+| # | Title | Effort | Impact | Token Δ | Rationale |
+|---|-------|--------|--------|---------|-----------|
+| #618 | git status: file list caps too aggressive | XS · ~30min | 🔴 CRITICAL | loses info | `.take(5)` hides files the LLM needs; active signal loss |
+| #601 | cargo test: warning lines leak into output | S · ~2h | 🟠 HIGH | −30% | Warnings inflate token count on large workspaces |
+| #589 | gh pr view: ASCII table not stripped | S · ~1h | 🟠 HIGH | −200 tok/call | Raw ASCII box survives the filter untouched |
 
-## High Value  (M+ difficulty × CRITICAL-HIGH impact)
+### 🏗️ High Value  (M–L · 1–5 days · CRITICAL or HIGH impact)
+> Worth planning — high payoff but needs dedicated time.
 
-| # | Title | Diff | Impact | Rationale |
-|---|-------|------|--------|-----------|
-| 555 | Add pytest filter | M | 🟠 HIGH | Python projects have no filter; 0% savings on test runs |
-| 542 | docker logs: no truncation on long container output | M | 🔴 CRITICAL | Unfiltered logs can flood context with 10k+ tokens |
+| # | Title | Effort | Impact | Token Δ | Rationale |
+|---|-------|--------|--------|---------|-----------|
+| #542 | docker logs: no truncation on long output | M · ~1d | 🔴 CRITICAL | −10k+ tok | Unfiltered container logs can flood the entire context window |
+| #555 | Add pytest filter | M · ~1.5d | 🟠 HIGH | −80% on runs | Python ecosystem has zero coverage; every test run is raw |
 
-## Nice to Have  (any difficulty × MEDIUM impact)
+### 🗂️ Nice to Have  (any effort · MEDIUM impact)
+> Backlog candidates — ship when capacity allows.
 
-| # | Title | Diff | Impact | Rationale |
-|---|-------|------|--------|-----------|
-| 612 | Add --json flag passthrough for gh commands | S | 🟡 MEDIUM | Useful for scripting but not a savings driver |
-| 598 | Support pnpm workspaces in list filter | M | 🟡 MEDIUM | Monorepo users would benefit, niche audience |
+| # | Title | Effort | Impact | Token Δ | Rationale |
+|---|-------|--------|--------|---------|-----------|
+| #612 | Add --json flag passthrough for gh commands | S · ~2h | 🟡 MEDIUM | indirect | Useful for scripting workflows, not a direct savings driver |
+| #598 | Support pnpm workspaces in list filter | M · ~1d | 🟡 MEDIUM | −40% (monorepos) | Monorepo users benefit; niche but growing audience |
 
-## Low Priority  (LOW impact)
+### 🔽 Low Priority  (LOW impact)
+> Accept community PRs — don't block on these.
 
-| # | Title | Diff | Impact | Rationale |
-|---|-------|------|--------|-----------|
-| 577 | Update installation docs for Arch Linux | XS | 🟢 LOW | Cosmetic doc fix, no functional impact |
+| # | Title | Effort | Impact | Rationale |
+|---|-------|--------|--------|-----------|
+| #577 | Update installation docs for Arch Linux | XS | 🟢 LOW | Cosmetic doc fix, zero functional impact |
 
-## Close / Skip Candidates  (NONE impact)
+### 🗑️ Close / Skip Candidates  (NONE impact)
+> Answer the question or close as out-of-scope.
 
-| # | Title | Diff | Impact | Rationale |
-|---|-------|------|--------|-----------|
-| 603 | Question: does rtk support zsh completions? | — | ⚪ NONE | Question answered in docs, resolve-pending-close |
+| # | Title | Effort | Impact | Rationale |
+|---|-------|--------|--------|-----------|
+| #603 | Question: does rtk support zsh completions? | — | ⚪ NONE | Already answered in docs — resolve-pending-close |
 
 ---
 
-## Summary
+### Summary
 
 - **Total open issues**: 47
-- **With PR**: 12 (skipped)
-- **Orphan (no PR)**: 35 (analyzed)
+- **With PR**: 12 (skipped — already being worked on)
+- **Orphan (no PR)**: 35 analyzed
 
-### Distribution
-- Quick Wins: 3 issues (do THIS WEEK)
-- High Value: 5 issues (plan for next sprint)
-- Nice to Have: 14 issues
-- Low Priority: 9 issues
-- Close candidates: 4 issues
+| Category | Count | Recommendation |
+|----------|-------|----------------|
+| ⚡ Quick Wins | 3 | **This week** |
+| 🏗️ High Value | 5 | Next sprint |
+| 🗂️ Nice to Have | 14 | Backlog |
+| 🔽 Low Priority | 9 | Community PRs only |
+| 🗑️ Close Candidates | 4 | Triage now |
 
-### Top 5 Actions by ROI
-1. #618 — 1-line fix, prevents signal loss (XS, CRITICAL)
-2. #601 — single filter tweak, high-frequency command (S, HIGH)
-3. #589 — strip ASCII table, immediate savings (S, HIGH)
-4. #542 — docker logs unbounded, critical for container users (M, CRITICAL)
-5. #555 — Python ecosystem uncovered (M, HIGH)
-```
+**Top 5 by ROI**
+
+1. **#618** — 30min fix, active signal loss (XS · CRITICAL)
+2. **#542** — docker logs can nuke your context (M · CRITICAL)
+3. **#589** — ASCII table strip, 1h, ~200 tok saved per call (S · HIGH)
+4. **#601** — cargo warning leak, common command (S · HIGH)
+5. **#555** — entire Python ecosystem uncovered (M · HIGH)
 
 ---
 
