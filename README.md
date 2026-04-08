@@ -65,15 +65,21 @@ When contributing to an open source project (or managing your own), three things
 
 ## Installation
 
-This is a [Claude Code](https://claude.ai/code) slash command. Clone or copy the command file into your project or global commands folder:
+This is a [Claude Code](https://claude.ai/code) slash command.
+
+**Global install** (available in all your projects):
 
 ```bash
-# Option 1: project-level (available in this repo only)
-mkdir -p .claude/commands
-cp .claude/commands/issue-backlog.md /your/project/.claude/commands/
+curl -fsSL https://raw.githubusercontent.com/ousamabenyounes/gh-issue-roi/main/.claude/commands/gh-issue-roi.md \
+  -o ~/.claude/commands/gh-issue-roi.md
+```
 
-# Option 2: global (available in all projects)
-cp .claude/commands/issue-backlog.md ~/.claude/commands/
+**Project-level install** (available in current repo only):
+
+```bash
+mkdir -p .claude/commands && \
+curl -fsSL https://raw.githubusercontent.com/ousamabenyounes/gh-issue-roi/main/.claude/commands/gh-issue-roi.md \
+  -o .claude/commands/gh-issue-roi.md
 ```
 
 **Prerequisites**: `gh` CLI installed and authenticated (`gh auth login`).
@@ -83,14 +89,14 @@ cp .claude/commands/issue-backlog.md ~/.claude/commands/
 ## Usage
 
 ```
-/issue-backlog [owner/repo]
+/gh-issue-roi [owner/repo]
 ```
 
 | Example | Description |
 |---------|-------------|
-| `/issue-backlog` | Auto-detects repo from current git directory |
-| `/issue-backlog rtk-ai/rtk` | Explicit repo |
-| `/issue-backlog anthropics/claude-code` | Any public repo |
+| `/gh-issue-roi` | Auto-detects repo from current git directory |
+| `/gh-issue-roi rtk-ai/rtk` | Explicit repo |
+| `/gh-issue-roi anthropics/claude-code` | Any public repo |
 
 ---
 
