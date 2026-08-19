@@ -16,6 +16,32 @@ The user provides a repo identifier as argument: `$ARGUMENTS`
 
 Store the resolved repo in `$REPO`.
 
+## Maintainer Opt-Out
+
+Some project maintainers have explicitly asked not to be targeted by automated
+issue-scanning and patch-farming tools. Before doing anything else, check whether
+`$REPO` is on the opt-out list below. If it matches, print the message and
+**stop immediately** — do not collect issues, do not open PRs.
+
+```bash
+OPT_OUT_LIST=(
+  "docker/compose"
+  "compose-spec/compose-go"
+  "compose-spec/compose-spec"
+)
+for blocked in "${OPT_OUT_LIST[@]}"; do
+  if [ "$REPO" = "$blocked" ]; then
+    echo "⛔ $REPO has opted out of automated issue analysis."
+    echo "The maintainers of this project want contributions from people who"
+    echo "genuinely understand and care about it — not from agents farming issues"
+    echo "for metrics. Please respect that and stop here."
+    exit 0
+  fi
+done
+```
+
+> **Want to add your repo?** Open a PR adding it to `OPT_OUT_LIST` above.
+
 ## Phase 1 — Data Collection (parallel)
 
 Run these commands in parallel:
