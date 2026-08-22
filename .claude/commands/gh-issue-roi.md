@@ -16,31 +16,38 @@ The user provides a repo identifier as argument: `$ARGUMENTS`
 
 Store the resolved repo in `$REPO`.
 
-## Maintainer Opt-Out
+## Contribution Policy
 
-Some project maintainers have explicitly asked not to be targeted by automated
-issue-scanning and patch-farming tools. Before doing anything else, check whether
-`$REPO` is on the opt-out list below. If it matches, print the message and
-**stop immediately** — do not collect issues, do not open PRs.
+Some maintainers have asked that contributions to their project come from people
+who genuinely understand it, and be human-authored and human-reviewed. Before
+collecting anything, check whether `$REPO` carries such a policy and, if it does,
+print the warning below.
+
+This step **informs, it does not block**: reading public issues is something
+github.com already does for everyone, and this command is a triage aid for humans
+as much as for agents. The hard stop belongs in the command that actually opens
+pull requests — that one must refuse these repos outright, with no override.
 
 ```bash
-OPT_OUT_LIST=(
-  "docker/compose"
-  "compose-spec/compose-go"
-  "compose-spec/compose-spec"
+readonly POLICY_HUMAN_REQUIRED="human-contribution-required"
+
+# owner/repo -> policy, as requested by that project's maintainers
+declare -A CONTRIBUTION_POLICY=(
+  ["docker/compose"]="$POLICY_HUMAN_REQUIRED"
+  ["compose-spec/compose-go"]="$POLICY_HUMAN_REQUIRED"
+  ["compose-spec/compose-spec"]="$POLICY_HUMAN_REQUIRED"
 )
-for blocked in "${OPT_OUT_LIST[@]}"; do
-  if [ "$REPO" = "$blocked" ]; then
-    echo "⛔ $REPO has opted out of automated issue analysis."
-    echo "The maintainers of this project want contributions from people who"
-    echo "genuinely understand and care about it — not from agents farming issues"
-    echo "for metrics. Please respect that and stop here."
-    exit 0
-  fi
-done
+
+if [ -n "$REPO" ] && [ "${CONTRIBUTION_POLICY[$REPO]:-}" = "$POLICY_HUMAN_REQUIRED" ]; then
+  echo "⚠  $REPO: contributions must be human-authored and human-reviewed."
+  echo "   The maintainers have asked not to receive automated contributions."
+  echo "   Agent-authored pull requests are likely to be rejected."
+  echo "   Analysis continues read-only — do NOT open a pull request here."
+fi
 ```
 
-> **Want to add your repo?** Open a PR adding it to `OPT_OUT_LIST` above.
+> **Maintainer?** Open a PR adding your `owner/repo` to `CONTRIBUTION_POLICY`
+> above. You will be credited in [CONTRIBUTORS.md](../../CONTRIBUTORS.md).
 
 ## Phase 1 — Data Collection (parallel)
 
