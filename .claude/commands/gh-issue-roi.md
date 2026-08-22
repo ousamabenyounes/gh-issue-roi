@@ -16,6 +16,39 @@ The user provides a repo identifier as argument: `$ARGUMENTS`
 
 Store the resolved repo in `$REPO`.
 
+## Contribution Policy
+
+Some maintainers have asked that contributions to their project come from people
+who genuinely understand it, and be human-authored and human-reviewed. Before
+collecting anything, check whether `$REPO` carries such a policy and, if it does,
+print the warning below.
+
+This step **informs, it does not block**: reading public issues is something
+github.com already does for everyone, and this command is a triage aid for humans
+as much as for agents. The hard stop belongs in the command that actually opens
+pull requests — that one must refuse these repos outright, with no override.
+
+```bash
+readonly POLICY_HUMAN_REQUIRED="human-contribution-required"
+
+# owner/repo -> policy, as requested by that project's maintainers
+declare -A CONTRIBUTION_POLICY=(
+  ["docker/compose"]="$POLICY_HUMAN_REQUIRED"
+  ["compose-spec/compose-go"]="$POLICY_HUMAN_REQUIRED"
+  ["compose-spec/compose-spec"]="$POLICY_HUMAN_REQUIRED"
+)
+
+if [ -n "$REPO" ] && [ "${CONTRIBUTION_POLICY[$REPO]:-}" = "$POLICY_HUMAN_REQUIRED" ]; then
+  echo "⚠  $REPO: contributions must be human-authored and human-reviewed."
+  echo "   The maintainers have asked not to receive automated contributions."
+  echo "   Agent-authored pull requests are likely to be rejected."
+  echo "   Analysis continues read-only — do NOT open a pull request here."
+fi
+```
+
+> **Maintainer?** Open a PR adding your `owner/repo` to `CONTRIBUTION_POLICY`
+> above. You will be credited in [CONTRIBUTORS.md](../../CONTRIBUTORS.md).
+
 ## Phase 1 — Data Collection (parallel)
 
 Run these commands in parallel:
