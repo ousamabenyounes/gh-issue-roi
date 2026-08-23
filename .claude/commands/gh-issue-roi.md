@@ -34,6 +34,7 @@ readonly POLICY_HUMAN_REQUIRED="human-contribution-required"
 # owner/repo -> policy, as requested by that project's maintainers
 declare -A CONTRIBUTION_POLICY=(
   ["docker/compose"]="$POLICY_HUMAN_REQUIRED"
+  ["nuxt/nuxt"]="$POLICY_HUMAN_REQUIRED"
   ["compose-spec/compose-go"]="$POLICY_HUMAN_REQUIRED"
   ["compose-spec/compose-spec"]="$POLICY_HUMAN_REQUIRED"
 )
